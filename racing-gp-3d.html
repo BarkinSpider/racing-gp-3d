@@ -1417,6 +1417,7 @@ function syncMenuSel(){ // keep card highlight in sync with selectedCircuit (mou
 
 // ---------- Camera ----------
 function updateCamera(dt){
+  if (location.hash === '#shot') return; // capture hook: keep the pinned still-frame camera
   const car = cameraTarget || playerCar;
   const fx = Math.sin(car.heading), fz = Math.cos(car.heading);
   const dist = 9 + car.speed * 0.09;
@@ -1571,7 +1572,11 @@ window.addEventListener('resize', () => {
 });
 buildMenu();
 startDemo();            // attract reel plays behind the splash screen
-if (location.hash === '#shot') startRace(); // DEPLOY.md thumbnail hook: auto-start for headless capture
+if (location.hash === '#shot'){ // DEPLOY.md thumbnail hook: deterministic capture frame for headless screenshot
+  startRace();
+  camera.position.set(playerCar.x + 16, 9, playerCar.z + 16);
+  camera.lookAt(playerCar.x, 1, playerCar.z);
+}
 lastFrame = performance.now();
 requestAnimationFrame(loop);
 </script>
